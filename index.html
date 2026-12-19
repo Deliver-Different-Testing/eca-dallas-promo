@@ -2,723 +2,441 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="img/logo-nav.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
-<title>DFRNT — 35 Years of Intelligence | ECA Dallas 2026</title>
-<meta name="description" content="35 years of courier operations intelligence underpinning the AI that replaces headcount, not tasks. DFRNT at ECA Dallas 2026.">
+<title>DFRNT — AI-Native Delivery Software | 35 Years of Intelligence</title>
+<meta name="description" content="DFRNT is AI-native delivery software. An AI agent answers the phone, reads the inbox, answers live chat and picks the driver, and your own AI plugs straight in. Built on 35 years of running a real courier company.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #0d0c2c;
   --cyan: #3bc7f4;
-  --cyan-dark: #2ba8d4;
+  --cyan-text: #1590c0;
   --light: #f4f2f1;
   --white: #ffffff;
-  --grey-600: #6b7280;
+  --grey-600: #5b6170;
   --grey-800: #1f2937;
-  --gold: #f5a623;
-  --green: #10b981;
-  --red: #ef4444;
+  --purple: #824ae0;
+  --purple-soft: #b497f0;
+  --green: #13b964;
+  --orange: #fe811a;
+  --red: #dc3246;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--primary);
   background: var(--white);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+.ico { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ── Navbar ── */
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 0.75rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
   transition: background 0.3s ease;
 }
-
 .navbar.scrolled {
-  background: rgba(13,12,44,0.95);
-  backdrop-filter: blur(10px);
+  background: rgba(13,12,44,0.96);
   box-shadow: 0 2px 20px rgba(0,0,0,0.3);
 }
-
-.nav-logo img { height: 56px; }
-.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-logo img { height: 56px; display: block; }
+.nav-links { display: flex; gap: 1.75rem; align-items: center; }
 .nav-links a {
-  color: rgba(255,255,255,0.7);
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none; font-size: 0.85rem; font-weight: 500;
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--white); }
 .nav-links .nav-cta {
-  background: var(--cyan);
-  color: var(--primary);
-  font-weight: 700;
-  padding: 0.5rem 1.25rem;
-  border-radius: 100px;
-  font-size: 0.8rem;
+  background: var(--cyan); color: var(--primary);
+  font-weight: 700; padding: 0.55rem 1.25rem; border-radius: 8px; font-size: 0.8rem;
 }
-.nav-links .nav-cta:hover { background: var(--white); }
+.nav-links .nav-cta:hover { background: var(--white); color: var(--primary); }
 
 /* ── Hero ── */
 .hero {
   min-height: 100vh;
   background: var(--primary);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 6rem 4rem 4rem;
-  position: relative;
-  overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
+  padding: 7rem 4rem 4rem;
+  position: relative; overflow: hidden;
 }
-
 .hero::before {
   content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(ellipse at 30% 50%, rgba(59,199,244,0.08) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 80%, rgba(59,199,244,0.05) 0%, transparent 40%);
+  position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(59,199,244,0.09) 0%, transparent 50%),
+              radial-gradient(ellipse at 72% 78%, rgba(130,74,224,0.10) 0%, transparent 42%);
   animation: drift 20s ease-in-out infinite alternate;
 }
+@keyframes drift { 0% { transform: translate(0,0); } 100% { transform: translate(-3%,2%); } }
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } html { scroll-behavior: auto; } }
 
-@keyframes drift {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(-3%, 2%); }
-}
-
-.hero-text { position: relative; z-index: 1; max-width: 600px; }
+.hero-text { position: relative; z-index: 1; max-width: 640px; }
 
 .hero-badge {
   display: inline-block;
   border: 1px solid rgba(59,199,244,0.4);
   color: var(--cyan);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.5rem 1.25rem;
-  border-radius: 100px;
-  margin-bottom: 2rem;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.5rem 1.25rem; border-radius: 100px; margin-bottom: 1.75rem;
 }
 
-.hero-number {
-  font-size: clamp(5rem, 12vw, 9rem);
-  font-weight: 900;
-  line-height: 0.9;
-  background: linear-gradient(135deg, var(--cyan) 0%, #7dd3fc 50%, var(--cyan) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 0.5rem;
+.hero-title {
+  font-size: clamp(3.2rem, 8vw, 6.2rem);
+  font-weight: 800; line-height: 0.98; letter-spacing: -0.035em;
+  background: linear-gradient(135deg, var(--cyan) 0%, #9bdcff 55%, var(--purple-soft) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 1rem; padding-bottom: 0.08em;
 }
-
 .hero-subtitle {
-  font-size: clamp(1.25rem, 3vw, 2rem);
-  font-weight: 300;
-  color: rgba(255,255,255,0.9);
-  letter-spacing: -0.01em;
-  margin-bottom: 1rem;
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  font-weight: 300; color: rgba(255,255,255,0.92); letter-spacing: -0.01em; margin-bottom: 1.25rem;
 }
-
+.hero-subtitle strong { font-weight: 700; color: var(--white); }
 .hero-tagline {
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  color: rgba(255,255,255,0.5);
-  font-weight: 400;
-  max-width: 520px;
-  line-height: 1.6;
-  margin-bottom: 2.5rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: rgba(255,255,255,0.62); font-weight: 400; max-width: 560px; line-height: 1.65; margin-bottom: 2.25rem;
 }
+.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
 
 .hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--cyan);
-  color: var(--primary);
-  font-weight: 700;
-  font-size: 0.95rem;
-  padding: 1rem 2.5rem;
-  border-radius: 100px;
-  text-decoration: none;
-  transition: all 0.3s ease;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--cyan); color: var(--primary);
+  font-weight: 700; font-size: 0.95rem;
+  padding: 1rem 2rem; border-radius: 10px; text-decoration: none;
+  transition: all 0.25s ease;
 }
-.hero-cta:hover {
-  background: var(--white);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(59,199,244,0.3);
-}
+.hero-cta:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,199,244,0.3); }
+.hero-cta.ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+.hero-cta.ghost:hover { background: rgba(255,255,255,0.08); box-shadow: none; }
 
-.hero-visual {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-visual img {
-  max-width: 100%;
-  max-height: 70vh;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 60px rgba(59,199,244,0.15));
-}
+.hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+.hero-visual img { max-width: 100%; max-height: 70vh; object-fit: contain; filter: drop-shadow(0 20px 60px rgba(59,199,244,0.15)); }
 
 /* ── Sections ── */
 section { padding: 6rem 2rem; }
 .container { max-width: 1100px; margin: 0 auto; }
 
 .section-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 1rem;
+  display: block;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cyan-text); margin-bottom: 1rem;
 }
-
-.section-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
-}
-
-.section-text {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--grey-600);
-  max-width: 700px;
-}
+.dark .section-label { color: var(--cyan); }
+.section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 1.5rem; }
+.section-text { font-size: 1.1rem; line-height: 1.7; color: var(--grey-600); max-width: 720px; }
+.dark { background: var(--primary); color: var(--white); }
+.dark .section-text { color: rgba(255,255,255,0.65); }
+.soft { background: var(--light); }
 
 /* ── Stats Bar ── */
-.stats-bar {
-  background: var(--primary);
-  padding: 4rem 2rem;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.stat-item h3 {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 900;
-  color: var(--cyan);
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.stat-item p {
-  font-size: 0.85rem;
-  color: rgba(255,255,255,0.6);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
+.stats-bar { background: var(--primary); padding: 3.5rem 2rem; border-top: 1px solid rgba(255,255,255,0.07); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+.stat-item h3 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; color: var(--cyan); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+.stat-item p { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
 
 /* ── Manifesto ── */
-.manifesto { background: var(--light); }
-
 .manifesto-quote {
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--primary);
-  border-left: 4px solid var(--cyan);
-  padding-left: 1.5rem;
-  margin: 2.5rem 0;
-  max-width: 800px;
+  font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 600; line-height: 1.4; color: var(--primary);
+  border-left: 4px solid var(--cyan); padding-left: 1.5rem; margin: 2.5rem 0; max-width: 820px;
 }
+.then-now { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.tn-card { background: var(--white); border-radius: 16px; padding: 2rem; }
+.tn-card h4 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; color: var(--grey-600); }
+.tn-card.now { background: var(--primary); color: var(--white); }
+.tn-card.now h4 { color: var(--cyan); }
+.tn-card ul { list-style: none; }
+.tn-card li { font-size: 1rem; line-height: 1.5; padding: 0.55rem 0; border-top: 1px solid rgba(13,12,44,0.08); }
+.tn-card.now li { border-top-color: rgba(255,255,255,0.1); }
+.tn-card li:first-child { border-top: 0; }
 
-/* ── Ecosystem ── */
-.ecosystem-section {
-  background: var(--primary);
-  color: var(--white);
+/* ── Four ways in ── */
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.pillar {
+  display: block; text-decoration: none; color: var(--white);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+  padding: 1.75rem; transition: all 0.25s ease;
 }
+.pillar:hover { border-color: var(--cyan); transform: translateY(-3px); background: rgba(59,199,244,0.07); }
+.pillar .p-ico { width: 48px; height: 48px; border-radius: 12px; background: rgba(59,199,244,0.12); color: var(--cyan); display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem; }
+.pillar .p-chan { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+.pillar h3 { font-size: 1.25rem; font-weight: 700; margin: 0.35rem 0 0.6rem; letter-spacing: -0.01em; }
+.pillar p { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.65); }
+.pillar .p-go { display: inline-block; margin-top: 1rem; font-size: 0.8rem; font-weight: 700; color: var(--cyan); }
 
-.ecosystem-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 2rem;
+/* ── Product sections ── */
+.product-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: start; margin-top: 1rem; }
+.product-grid.flip { grid-template-columns: 1.15fr 1fr; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #0b7a43; background: rgba(19,185,100,0.12); padding: 0.4rem 0.8rem; border-radius: 100px; margin-bottom: 1.25rem;
 }
-
-.ecosystem-visual { text-align: center; }
-.ecosystem-visual img {
-  max-width: 100%;
-  max-height: 500px;
-  filter: drop-shadow(0 10px 40px rgba(59,199,244,0.2));
+.live-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.dark .live-pill { color: #6fe3a6; background: rgba(19,185,100,0.16); }
+.next-pill {
+  display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--purple); background: rgba(130,74,224,0.12); padding: 0.2rem 0.55rem; border-radius: 100px; margin-left: 0.4rem; vertical-align: middle;
 }
+.dark .next-pill { color: var(--purple-soft); background: rgba(130,74,224,0.25); }
 
-.ecosystem-text .section-text { color: rgba(255,255,255,0.6); }
+.feat { display: flex; gap: 1rem; margin-bottom: 1.35rem; align-items: flex-start; }
+.feat-ico { width: 46px; height: 46px; background: rgba(59,199,244,0.12); color: var(--cyan-text); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dark .feat-ico { color: var(--cyan); }
+.feat h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.feat p { font-size: 0.92rem; color: var(--grey-600); line-height: 1.55; }
+.dark .feat p { color: rgba(255,255,255,0.62); }
 
-.app-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
+/* Call transcript */
+.phone-card { background: var(--primary); color: var(--white); border-radius: 20px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(13,12,44,0.18); position: sticky; top: 100px; }
+.phone-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+.phone-head strong { color: var(--white); font-weight: 700; font-size: 0.9rem; display: block; }
+.wave { display: flex; gap: 3px; align-items: center; height: 22px; }
+.wave i { width: 3px; border-radius: 2px; background: var(--cyan); animation: wave 1.1s ease-in-out infinite; }
+.wave i:nth-child(1){height:30%;animation-delay:0s}.wave i:nth-child(2){height:70%;animation-delay:.15s}.wave i:nth-child(3){height:100%;animation-delay:.3s}.wave i:nth-child(4){height:55%;animation-delay:.45s}.wave i:nth-child(5){height:35%;animation-delay:.6s}
+@keyframes wave { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .wave i { animation: none; } }
+.bubble { max-width: 88%; padding: 0.7rem 0.95rem; border-radius: 14px; font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem; }
+.bubble.them { background: rgba(255,255,255,0.08); border-bottom-left-radius: 4px; }
+.bubble.us { background: rgba(59,199,244,0.16); border: 1px solid rgba(59,199,244,0.3); margin-left: auto; border-bottom-right-radius: 4px; }
+.bubble small { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.2rem; }
+.tool-line { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin: 0.2rem 0 0.7rem; padding-left: 0.2rem; }
+.tool-line b { color: var(--cyan); font-weight: 600; }
+.sample-note { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 0.8rem; }
 
-.app-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.8);
-  font-weight: 500;
-}
+/* Inbox mock */
+.inbox-card { background: var(--white); border-radius: 20px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(13,12,44,0.10); position: sticky; top: 100px; }
+.mail { border: 1px solid rgba(13,12,44,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; }
+.mail-top { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.75rem; color: var(--grey-600); margin-bottom: 0.4rem; }
+.mail h5 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+.mail p { font-size: 0.85rem; color: var(--grey-600); line-height: 1.5; }
+.tag { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 100px; }
+.tag.book { color: #0b7a43; background: rgba(19,185,100,0.14); }
+.tag.price { color: #1a3bd6; background: rgba(42,78,255,0.12); }
+.tag.hold { color: #a54d00; background: rgba(254,129,26,0.16); }
+.mail .result { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px dashed rgba(13,12,44,0.14); font-size: 0.8rem; color: var(--primary); font-weight: 600; }
 
-.app-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cyan);
-  flex-shrink: 0;
-}
+/* Modes ladder */
+.trust-ladder { display: flex; gap: 0; margin-top: 3rem; position: relative; }
+.trust-ladder::before { content: ''; position: absolute; top: 24px; left: 8%; right: 8%; height: 2px; background: rgba(59,199,244,0.25); z-index: 0; }
+.trust-step { flex: 1; text-align: center; position: relative; z-index: 1; padding: 0 0.5rem; }
+.trust-dot { width: 48px; height: 48px; border-radius: 50%; background: #17163a; border: 2px solid var(--cyan); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; font-size: 0.85rem; font-weight: 700; color: var(--cyan); }
+.trust-step:last-child .trust-dot { background: var(--cyan); color: var(--primary); }
+.trust-step h5 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+.trust-step p { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.45; }
 
-/* ── Auto-Mate ── */
-.automate-section { background: var(--light); }
+/* MCP */
+.ask-list { display: grid; gap: 0.7rem; }
+.ask { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0.9rem 1.1rem; font-size: 0.93rem; line-height: 1.5; color: rgba(255,255,255,0.9); }
+.ask span { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.25rem; }
+.guard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.guard { border-top: 2px solid var(--cyan); padding-top: 1rem; }
+.guard h5 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.guard p { font-size: 0.9rem; line-height: 1.55; color: rgba(255,255,255,0.62); }
 
-.automate-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 2rem;
-}
+/* Dispatch */
+.rule-card { background: var(--white); border-radius: 20px; padding: 1.5rem; box-shadow: 0 20px 50px rgba(13,12,44,0.10); position: sticky; top: 100px; }
+.rule-card h5 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-600); margin-bottom: 1rem; }
+.rule { display: flex; gap: 0.9rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid rgba(13,12,44,0.08); }
+.rule:first-of-type { border-top: 0; }
+.rule b { width: 28px; height: 28px; border-radius: 8px; background: rgba(130,74,224,0.12); color: var(--purple); font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rule div { font-size: 0.92rem; font-weight: 600; }
+.rule div span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--grey-600); margin-top: 0.1rem; }
+.replay { margin-top: 1rem; background: var(--light); border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.85rem; line-height: 1.5; color: var(--grey-800); }
+.replay strong { color: var(--purple); }
+.callout { margin-top: 3rem; padding: 2rem; background: rgba(130,74,224,0.07); border-radius: 16px; border: 1px solid rgba(130,74,224,0.18); }
+.callout p { font-size: 1.05rem; line-height: 1.7; color: var(--grey-800); }
+.callout strong { color: var(--purple); }
 
-.automate-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.automate-visual img {
-  max-width: 320px;
-  filter: drop-shadow(0 10px 40px rgba(59,199,244,0.15));
-}
-
-.automate-orbs {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.am-feature {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  align-items: flex-start;
-}
-
-.am-icon {
-  width: 48px;
-  height: 48px;
-  background: rgba(59,199,244,0.1);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
-  flex-shrink: 0;
-}
-
-.am-feature h4 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.am-feature p {
-  font-size: 0.9rem;
-  color: var(--grey-600);
-  line-height: 1.5;
-}
-
-.am-levels {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
-}
-
-.am-level {
-  padding: 0.5rem 1rem;
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border: 2px solid;
-}
-
-.am-level:nth-child(1) { border-color: #d1d5db; color: var(--grey-600); }
-.am-level:nth-child(2) { border-color: var(--cyan); color: var(--cyan-dark); }
-.am-level:nth-child(3) { border-color: #60a5fa; color: #2563eb; }
-.am-level:nth-child(4) { border-color: var(--green); color: #059669; }
+/* One operation band */
+.stack { margin-top: 3rem; display: grid; gap: 0.9rem; }
+.stack-row { display: grid; gap: 0.9rem; }
+.stack-row.c5 { grid-template-columns: repeat(5, 1fr); }
+.stack-row.c3 { grid-template-columns: repeat(3, 1fr); }
+.chip { border-radius: 12px; padding: 1rem; text-align: center; font-size: 0.9rem; font-weight: 600; background: rgba(59,199,244,0.1); border: 1px solid rgba(59,199,244,0.25); }
+.chip small { display: block; font-size: 0.72rem; font-weight: 400; color: rgba(255,255,255,0.55); margin-top: 0.2rem; }
+.core { border-radius: 16px; padding: 1.6rem; text-align: center; background: linear-gradient(135deg, rgba(130,74,224,0.3), rgba(59,199,244,0.18)); border: 1px solid rgba(255,255,255,0.16); }
+.core h4 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+.core p { font-size: 0.88rem; color: rgba(255,255,255,0.7); margin-top: 0.35rem; }
+.chip.plain { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); }
+.stack-arrow { text-align: center; color: rgba(255,255,255,0.3); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
 
 /* ── Headcount Grid ── */
-.headcount-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-.hc-card {
-  background: var(--white);
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 2rem;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.hc-card:hover {
-  border-color: var(--cyan);
-  box-shadow: 0 8px 30px rgba(59,199,244,0.1);
-  transform: translateY(-2px);
-}
-
-.hc-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 3px;
-  background: var(--cyan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-.hc-card:hover::after { transform: scaleX(1); }
-
-.hc-icon {
-  width: 48px;
-  height: 48px;
-  background: rgba(59,199,244,0.1);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
+.headcount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.hc-card { background: var(--white); border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden; }
+.hc-card:hover { border-color: var(--cyan); box-shadow: 0 8px 30px rgba(59,199,244,0.1); transform: translateY(-2px); }
+.hc-icon { width: 48px; height: 48px; background: rgba(59,199,244,0.12); color: var(--cyan-text); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
 .hc-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-.hc-card .replaces { font-size: 0.85rem; color: var(--grey-600); margin-bottom: 1rem; line-height: 1.5; }
-.hc-savings { font-size: 1.5rem; font-weight: 800; color: var(--cyan); }
+.hc-card .replaces { font-size: 0.88rem; color: var(--grey-600); margin-bottom: 1rem; line-height: 1.55; }
+.hc-savings { font-size: 1.5rem; font-weight: 800; color: var(--cyan-text); letter-spacing: -0.01em; }
 .hc-savings span { font-size: 0.8rem; color: var(--grey-600); font-weight: 500; }
+.hc-card.total { background: var(--primary); border-color: var(--primary); color: var(--white); }
+.hc-card.total .replaces { color: rgba(255,255,255,0.65); }
+.hc-card.total .hc-savings { color: var(--cyan); }
+.hc-card.total .hc-savings span { color: rgba(255,255,255,0.6); }
+.hc-card.total .hc-icon { color: var(--cyan); }
 
-/* ── Auto-Dispatch ── */
-.dispatch-section { background: var(--primary); color: var(--white); }
-.dispatch-section .section-label { color: var(--cyan); }
-.dispatch-section .section-text { color: rgba(255,255,255,0.6); }
+.calc-band { margin-top: 3rem; background: var(--primary); color: var(--white); border-radius: 20px; padding: 2.75rem; display: grid; grid-template-columns: 1.4fr auto; gap: 2rem; align-items: center; }
+.calc-band h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.calc-band p { font-size: 1rem; line-height: 1.6; color: rgba(255,255,255,0.68); max-width: 600px; }
 
-.dispatch-hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 2rem;
-}
-
-.dispatch-hero img {
-  max-width: 100%;
-  border-radius: 16px;
-  filter: drop-shadow(0 10px 40px rgba(59,199,244,0.2));
-}
-
-.trust-ladder {
-  display: flex;
-  gap: 0;
-  margin-top: 3rem;
-  position: relative;
-}
-
-.trust-ladder::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0; right: 0;
-  height: 2px;
-  background: rgba(59,199,244,0.2);
-  z-index: 0;
-}
-
-.trust-step {
-  flex: 1;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  padding: 0 0.5rem;
-}
-
-.trust-dot {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(59,199,244,0.15);
-  border: 2px solid var(--cyan);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--cyan);
-}
-
-.trust-step:last-child .trust-dot { background: var(--cyan); color: var(--primary); }
-
-.trust-step h5 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.35rem; }
-.trust-step p { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.4; }
-
-.dispatch-callout {
-  margin-top: 3rem;
-  padding: 2rem;
-  background: rgba(59,199,244,0.08);
-  border-radius: 16px;
-  border: 1px solid rgba(59,199,244,0.15);
-}
-.dispatch-callout p { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.8); }
-.dispatch-callout strong { color: var(--cyan); }
-
-/* ── Comparison ── */
-.comparison-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 2rem;
-  font-size: 0.9rem;
-}
-
-.comparison-table th {
-  text-align: left;
-  padding: 1rem;
-  font-weight: 700;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--grey-600);
-  border-bottom: 2px solid #e5e7eb;
-}
-.comparison-table th:nth-child(2) { color: var(--cyan); }
-
-.comparison-table td {
-  padding: 1rem;
-  border-bottom: 1px solid #f3f4f6;
-  vertical-align: top;
-}
-.comparison-table tr:hover td { background: rgba(59,199,244,0.03); }
-.comparison-table td:first-child { font-weight: 600; white-space: nowrap; }
-
-.check { color: var(--green); font-weight: 700; }
-.cross { color: var(--red); font-weight: 700; }
-.partial { color: var(--gold); font-weight: 700; }
-
-.disruption {
-  background: #fef3c7;
-  border-radius: 16px;
-  padding: 2.5rem;
-  margin-top: 3rem;
-  border: 1px solid #fbbf24;
-}
-.disruption h4 { font-size: 1.1rem; font-weight: 700; color: #92400e; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
-.disruption p { font-size: 0.95rem; line-height: 1.6; color: #78350f; }
-
-/* ── Origin Story ── */
-.origin { background: var(--light); }
-
-.timeline {
-  margin-top: 3rem;
-  position: relative;
-  padding-left: 3rem;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 11px; top: 0; bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--cyan), rgba(59,199,244,0.1));
-}
-
+/* ── Origin ── */
+.timeline { margin-top: 3rem; position: relative; padding-left: 3rem; }
+.timeline::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--cyan), rgba(59,199,244,0.1)); }
 .timeline-item { position: relative; margin-bottom: 2.5rem; }
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -3rem; top: 0.35rem;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--cyan);
-  border: 3px solid var(--light);
-}
-
-.timeline-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
-.timeline-item .year { font-size: 0.75rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; }
-.timeline-item p { font-size: 0.9rem; color: var(--grey-600); line-height: 1.5; margin-top: 0.25rem; }
+.timeline-item::before { content: ''; position: absolute; left: -3rem; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); border: 3px solid var(--light); margin-left: 3px; }
+.timeline-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.timeline-item .year { font-size: 0.75rem; font-weight: 700; color: var(--cyan-text); text-transform: uppercase; letter-spacing: 0.1em; }
+.timeline-item p { font-size: 0.92rem; color: var(--grey-600); line-height: 1.55; margin-top: 0.25rem; max-width: 720px; }
 
 /* ── Network ── */
-.network-highlight {
-  background: var(--primary);
-  border-radius: 20px;
-  padding: 3rem;
-  display: flex;
-  align-items: center;
-  gap: 3rem;
-  margin-top: 3rem;
-  color: var(--white);
-}
-
-.network-number { font-size: clamp(4rem, 8vw, 6rem); font-weight: 900; color: var(--cyan); line-height: 1; white-space: nowrap; }
+.network-highlight { background: var(--primary); border-radius: 20px; padding: 3rem; display: flex; align-items: center; gap: 3rem; margin-top: 3rem; color: var(--white); }
+.network-number { font-size: clamp(4rem, 8vw, 6rem); font-weight: 800; color: var(--cyan); line-height: 1; white-space: nowrap; letter-spacing: -0.03em; }
 .network-text h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
-.network-text p { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.network-text p { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* ── Comparison ── */
+.comparison-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.9rem; min-width: 720px; }
+.comparison-table th { text-align: left; padding: 1rem; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--grey-600); border-bottom: 2px solid #dcdad8; }
+.comparison-table th:nth-child(2) { color: var(--cyan-text); }
+.comparison-table td { padding: 1rem; border-bottom: 1px solid #e6e3e1; vertical-align: top; line-height: 1.5; }
+.comparison-table td:first-child { font-weight: 600; white-space: nowrap; }
+.check { color: #0b7a43; font-weight: 700; }
+.cross { color: var(--red); font-weight: 700; }
+.partial { color: #a54d00; font-weight: 700; }
+
+.disruption { background: #fff3e6; border-radius: 16px; padding: 2.5rem; margin-top: 3rem; border: 1px solid #fbc48f; }
+.disruption h4 { font-size: 1.1rem; font-weight: 700; color: #8a3f00; margin-bottom: 0.75rem; }
+.disruption p { font-size: 0.95rem; line-height: 1.6; color: #6b3200; }
 
 /* ── Pricing ── */
-.pricing-contrast {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
+.pricing-contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
 .pricing-card { border-radius: 16px; padding: 2.5rem; }
-.pricing-card.old { background: #fef2f2; border: 1px solid #fecaca; }
-.pricing-card.new { background: rgba(59,199,244,0.06); border: 2px solid var(--cyan); }
+.pricing-card.old { background: #fdeef0; border: 1px solid #f5c2c9; }
+.pricing-card.new { background: rgba(59,199,244,0.07); border: 2px solid var(--cyan); }
 .pricing-card h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; }
 .pricing-card.old h4 { color: var(--red); }
-.pricing-card.new h4 { color: var(--cyan); }
+.pricing-card.new h4 { color: var(--cyan-text); }
 .pricing-card p { font-size: 1rem; line-height: 1.7; color: var(--grey-800); }
-.pricing-card .big { font-size: 1.5rem; font-weight: 800; margin: 1rem 0; }
+.pricing-card .big { font-size: 1.5rem; font-weight: 800; margin: 1rem 0 0; letter-spacing: -0.01em; }
 .pricing-card.old .big { color: var(--red); }
-.pricing-card.new .big { color: var(--cyan); }
+.pricing-card.new .big { color: var(--cyan-text); }
 
 /* ── One-liners ── */
-.oneliners {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-.oneliner {
-  padding: 1.5rem;
-  background: rgba(59,199,244,0.04);
-  border-radius: 12px;
-  border-left: 3px solid var(--cyan);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--primary);
-  font-style: italic;
-}
+.oneliners { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.oneliner { padding: 1.4rem 1.5rem; background: var(--white); border-radius: 12px; border-left: 3px solid var(--cyan); font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--primary); font-style: italic; }
 
 /* ── Closing ── */
-.closing {
-  background: var(--primary);
-  text-align: center;
-  padding: 8rem 2rem;
-  color: var(--white);
-}
-
-.closing-quote { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.4; }
-.closing-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 3rem; }
-.closing .hero-cta { font-size: 1rem; padding: 1.1rem 3rem; }
+.closing { background: var(--primary); text-align: center; padding: 8rem 2rem; color: var(--white); }
+.closing-quote { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; max-width: 820px; margin: 0 auto 1.5rem; line-height: 1.4; letter-spacing: -0.01em; }
+.closing-sub { font-size: 1rem; color: rgba(255,255,255,0.6); margin: 0 auto 3rem; max-width: 720px; line-height: 1.6; }
+.closing .hero-actions { justify-content: center; }
 
 /* ── Footer ── */
-footer {
-  background: #080720;
-  padding: 2rem;
-  text-align: center;
-}
-.footer-brand { font-size: 0.8rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; }
+footer { background: #080720; padding: 2rem; text-align: center; }
+.footer-brand { font-size: 0.8rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
 .footer-brand a { color: var(--cyan); text-decoration: none; }
 
-/* ── VC Article Banner ── */
-.vc-banner {
-  background: linear-gradient(135deg, #1a1940, #0d0c2c);
-  padding: 2rem;
-  text-align: center;
-  border-top: 1px solid rgba(59,199,244,0.1);
-}
-.vc-banner a {
-  color: var(--cyan);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
+.vc-banner { background: linear-gradient(135deg, #1a1940, #0d0c2c); padding: 2rem; text-align: center; border-top: 1px solid rgba(59,199,244,0.1); }
+.vc-banner a { color: var(--cyan); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .vc-banner a:hover { color: var(--white); }
-.vc-banner span { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+.vc-banner span { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+a:focus-visible, .pillar:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
 
 /* ── Responsive ── */
+@media (max-width: 1000px) {
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .headcount-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; text-align: center; }
+  .hero { grid-template-columns: 1fr; padding: 6.5rem 1.5rem 3rem; text-align: center; }
   .hero-text { max-width: 100%; }
   .hero-tagline { margin-left: auto; margin-right: auto; }
-  .hero-visual { margin-top: 2rem; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { margin-top: 2.5rem; }
   .hero-visual img { max-height: 40vh; }
-  .nav-links { display: none; }
-  .ecosystem-grid { grid-template-columns: 1fr; }
-  .ecosystem-visual { order: -1; }
-  .automate-grid { grid-template-columns: 1fr; }
-  .automate-visual { order: -1; margin-bottom: 2rem; }
-  .dispatch-hero { grid-template-columns: 1fr; }
+  section { padding: 4.5rem 1.25rem; }
+  .product-grid, .product-grid.flip { grid-template-columns: 1fr; gap: 2.5rem; }
+  .phone-card, .inbox-card, .rule-card { position: static; }
+  .then-now, .pricing-contrast, .oneliners, .guard-row { grid-template-columns: 1fr; }
   .trust-ladder { flex-direction: column; gap: 1.5rem; }
   .trust-ladder::before { display: none; }
-  .network-highlight { flex-direction: column; text-align: center; padding: 2rem; }
-  .pricing-contrast { grid-template-columns: 1fr; }
-  .headcount-grid { grid-template-columns: 1fr; }
-  .app-list { grid-template-columns: 1fr; }
+  .stack-row.c5 { grid-template-columns: 1fr 1fr; }
+  .stack-row.c3 { grid-template-columns: 1fr; }
+  .network-highlight { flex-direction: column; text-align: center; padding: 2rem; gap: 1.5rem; }
+  .calc-band { grid-template-columns: 1fr; padding: 2rem; }
+}
+@media (max-width: 600px) {
+  .pillars, .headcount-grid { grid-template-columns: 1fr; }
+  .nav-logo img { height: 44px; }
+  .navbar { padding: 0.6rem 1rem; }
 }
 </style>
 </head>
 <body>
 
+<!-- Icon sprite (Lucide-style line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.7l-3.5-4.3A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.600 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.800 9.800 0 0 0-6.700 2.700L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 4.990-5.540 10.190-7.400 11.800a1 1 0 0 1-1.200 0C9.540 20.190 4 14.990 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.500 3.500 0 0 0 0 7h5a3.500 3.500 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.800-1.600l9.900-10.200a.500.500 0 0 1 .900.500l-1.900 6A1 1 0 0 0 13 10h7a1 1 0 0 1 .800 1.600l-9.900 10.200a.500.500 0 0 1-.900-.500l1.900-6A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6"/><path d="M9 13h6"/><path d="M9 17h4"/></symbol>
+</svg>
+
 <!-- ═══════ NAVBAR ═══════ -->
-<nav class="navbar" id="navbar">
-  <a href="#" class="nav-logo">
+<nav class="navbar" id="navbar" aria-label="Main">
+  <a href="#top" class="nav-logo">
     <img src="img/logo-nav.png" alt="DFRNT — Deliver Different">
   </a>
   <div class="nav-links">
-    <a href="#platform">Platform</a>
-    <a href="#automate">Auto-Mate</a>
-    <a href="#headcount">AI Savings</a>
-    <a href="#dispatch">Auto-Dispatch</a>
+    <a href="#voice">Voice</a>
+    <a href="#csp">CSP</a>
+    <a href="#dispatch">Auto-mate Dispatch</a>
+    <a href="#mcp">MCP Connect</a>
+    <a href="#savings">Savings</a>
     <a href="vc-trap.html">VC Trap</a>
     <a href="#closing" class="nav-cta">Talk to Us →</a>
   </div>
 </nav>
 
 <!-- ═══════ HERO ═══════ -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-text">
-    <div class="hero-badge">ECA Dallas 2026 — End of April</div>
-    <div class="hero-number">35</div>
-    <h1 class="hero-subtitle">Years of Intelligence</h1>
-    <p class="hero-tagline">Three and a half decades of running real courier operations. Every route. Every dispatch decision. Every 4pm Friday scramble. Now it's the engine behind AI that doesn't assist your team — it replaces the roles your team shouldn't be doing.</p>
-    <a href="#headcount" class="hero-cta">See What 35 Years Builds →</a>
+    <div class="hero-badge" id="heroBadge">35 Years of Intelligence</div>
+    <h1 class="hero-title">AI-native.<br>Not AI-added.</h1>
+    <p class="hero-subtitle">The delivery platform where AI <strong>answers the phone, reads the inbox and picks the driver</strong>.</p>
+    <p class="hero-tagline">Most delivery software added a chat box and called it AI. DFRNT put AI inside the operation: on the phone line, in the shared inbox, on live chat and at the dispatch desk, with the same rules, permissions and audit trail as your staff. And when you want to bring your own AI, it plugs straight in.</p>
+    <div class="hero-actions">
+      <a href="#ways-in" class="hero-cta">See It Working →</a>
+      <a href="savings/" class="hero-cta ghost">Work Out Your Savings</a>
+    </div>
   </div>
   <div class="hero-visual">
     <img src="img/hero-hand.png" alt="DFRNT Drive mobile app with atom orbital rings">
@@ -729,215 +447,415 @@ footer {
 <div class="stats-bar">
   <div class="stats-grid">
     <div class="stat-item"><h3>35</h3><p>Years Operating</p></div>
+    <div class="stat-item"><h3>24/7</h3><p>Phone, Inbox &amp; Chat Answered</p></div>
     <div class="stat-item"><h3>821+</h3><p>Carrier Network</p></div>
     <div class="stat-item"><h3>$245K+</h3><p>Headcount Savings / Year</p></div>
-    <div class="stat-item"><h3>28</h3><p>Years at US Events</p></div>
   </div>
 </div>
 
 <!-- ═══════ MANIFESTO ═══════ -->
-<section class="manifesto">
+<section class="soft">
   <div class="container">
-    <span class="section-label">The Philosophy</span>
-    <h2 class="section-title">Innovation Isn't a Feature List</h2>
-    <p class="section-text">Ask courier owners what they want and they'll tell you what competitors aren't doing. That's not innovation — that's a checklist. Real innovation eliminates roles, not tasks.</p>
+    <span class="section-label">What Changed</span>
+    <h2 class="section-title">Last Year We Told You Where AI Was Going.<br>This Year It's Doing the Work.</h2>
+    <p class="section-text">AI-added software helps a person do a task. AI-native software does the task and tells the person what it did. That is the difference between a copilot and a colleague, and it is the difference between a nicer screen and a smaller wage bill.</p>
+
+    <div class="then-now">
+      <div class="tn-card">
+        <h4>AI-added</h4>
+        <ul>
+          <li>A chat widget that reads your FAQ page</li>
+          <li>Suggestions a person still has to action</li>
+          <li>Sits beside the system, with its own log-in and its own rules</li>
+          <li>Demoed at the booth, switched off back at the depot</li>
+        </ul>
+      </div>
+      <div class="tn-card now">
+        <h4>AI-native: DFRNT</h4>
+        <ul>
+          <li>An agent that takes the call, quotes it and books it</li>
+          <li>An inbox that turns emails into jobs and replies</li>
+          <li>Works inside the platform, under your rules and your permissions</li>
+          <li>Running every day in our own courier company</li>
+        </ul>
+      </div>
+    </div>
+
     <blockquote class="manifesto-quote">"Innovation is taking customers to a place they don't know they need to go — and making it so obvious in hindsight they wonder why they waited."</blockquote>
-    <p class="section-text">Every AI feature DFRNT ships has a headcount number attached to it. If it doesn't eliminate a salary line, it doesn't ship. We don't demo AI. We deploy it.</p>
+    <p class="section-text">We run a courier company. Every AI feature DFRNT ships goes to work there first, on real customers and real drivers. We don't demo AI. We deploy it.</p>
   </div>
 </section>
 
-<!-- ═══════ ECOSYSTEM ═══════ -->
-<section class="ecosystem-section" id="platform">
+<!-- ═══════ FOUR WAYS IN ═══════ -->
+<section class="dark" id="ways-in">
   <div class="container">
-    <div class="ecosystem-grid">
-      <div class="ecosystem-text">
-        <span class="section-label">The Platform</span>
-        <h2 class="section-title" style="color: var(--white);">One Ecosystem.<br>Every Angle Covered.</h2>
-        <p class="section-text">Not a collection of bolt-ons. A unified platform where every module talks to every other — dispatch, CRM, invoicing, driver apps, client portals, reporting. All connected by the DFRNT atom.</p>
-        <div class="app-list">
-          <div class="app-item"><span class="app-dot"></span> Dispatch</div>
-          <div class="app-item"><span class="app-dot"></span> Client Manager</div>
-          <div class="app-item"><span class="app-dot"></span> Courier Manager</div>
-          <div class="app-item"><span class="app-dot"></span> Accounts</div>
-          <div class="app-item"><span class="app-dot"></span> Admin Manager</div>
-          <div class="app-item"><span class="app-dot"></span> DFRNT Drive (Mobile)</div>
-          <div class="app-item"><span class="app-dot"></span> Route Builder</div>
-          <div class="app-item"><span class="app-dot"></span> Tracker</div>
-          <div class="app-item"><span class="app-dot"></span> Booking Page</div>
-          <div class="app-item"><span class="app-dot"></span> Integration Hub</div>
-          <div class="app-item"><span class="app-dot"></span> Courier Portal</div>
-          <div class="app-item"><span class="app-dot"></span> Bulk Import</div>
-        </div>
-      </div>
-      <div class="ecosystem-visual">
-        <img src="img/ecosystem.png" alt="DFRNT ecosystem — mobile app surrounded by orbiting module icons">
-      </div>
+    <span class="section-label">Auto-mate</span>
+    <h2 class="section-title">Four Places AI Now Does the Work</h2>
+    <p class="section-text">Auto-mate is the name for the AI that lives across DFRNT. It meets your customers and drivers on whatever channel they use, and it meets you in whatever AI tool you already work in.</p>
+
+    <div class="pillars">
+      <a class="pillar" href="#voice">
+        <div class="p-ico"><svg class="ico"><use href="#i-phone"/></svg></div>
+        <span class="p-chan">On the phone</span>
+        <h3>DFRNT Voice</h3>
+        <p>An AI phone agent that quotes, books, tracks and changes jobs for customers, and takes calls from drivers too.</p>
+        <span class="p-go">See Voice →</span>
+      </a>
+      <a class="pillar" href="#csp">
+        <div class="p-ico"><svg class="ico"><use href="#i-mail"/></svg></div>
+        <span class="p-chan">In the inbox &amp; chat</span>
+        <h3>CSP</h3>
+        <p>The CRM built into DFRNT. It reads booking emails, creates the job, drafts the reply and answers live chat.</p>
+        <span class="p-go">See CSP →</span>
+      </a>
+      <a class="pillar" href="#dispatch">
+        <div class="p-ico"><svg class="ico"><use href="#i-route"/></svg></div>
+        <span class="p-chan">At the dispatch desk</span>
+        <h3>Auto-mate Dispatch</h3>
+        <p>Picks the driver using your dispatch rules and real drive times, and shows its reasoning on every job.</p>
+        <span class="p-go">See Dispatch →</span>
+      </a>
+      <a class="pillar" href="#mcp">
+        <div class="p-ico"><svg class="ico"><use href="#i-plug"/></svg></div>
+        <span class="p-chan">In your own AI</span>
+        <h3>MCP Connect</h3>
+        <p>Connect Claude, ChatGPT or your own agent to your live operation and ask it anything about your business.</p>
+        <span class="p-go">See MCP Connect →</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ═══════ AUTO-MATE ═══════ -->
-<section class="automate-section" id="automate">
+<!-- ═══════ VOICE ═══════ -->
+<section id="voice">
   <div class="container">
-    <div class="automate-grid">
-      <div class="automate-visual">
-        <img src="img/mobile-atom.png" alt="Auto-Mate — DFRNT's AI assistant embedded in the mobile app">
-      </div>
+    <div class="product-grid">
       <div>
-        <span class="section-label">Meet Auto-Mate</span>
-        <h2 class="section-title">Your AI Operations Partner</h2>
-        <p class="section-text" style="margin-bottom: 2rem;">Auto-Mate is the intelligence layer that lives across every DFRNT app. Not a chatbot. Not a sidebar suggestion engine. A genuine AI partner that learns your operation and progressively takes over the tasks your team shouldn't be doing.</p>
+        <span class="section-label">DFRNT Voice</span>
+        <h2 class="section-title">The Phone Gets Answered.<br>Every Time.</h2>
+        <span class="live-pill">Live on our own phone lines</span>
+        <p class="section-text" style="margin-bottom: 2rem;">DFRNT Voice is an AI phone agent that works inside your DFRNT account. You name it, choose its voice and set its rules. Ours is called Una. She knows who is calling before she says hello, and she can do the job, not just take a message.</p>
 
-        <div class="am-feature">
-          <div class="am-icon">📧</div>
-          <div>
-            <h4>Email Parser</h4>
-            <p>Reads inbound email, classifies intent, extracts booking details from PDFs, and creates jobs — without a human touching the inbox.</p>
-          </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-user"/></svg></div>
+          <div><h4>Knows the caller</h4><p>Matches the number to the customer or driver record, so it starts with their account, their addresses and their jobs.</p></div>
         </div>
-
-        <div class="am-feature">
-          <div class="am-icon">🧠</div>
-          <div>
-            <h4>Auto-Dispatch</h4>
-            <p>Scores every available courier against 7 weighted criteria. Makes the call. Logs the reasoning. Full decision audit trail.</p>
-          </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-dollar"/></svg></div>
+          <div><h4>Quotes and books on the call</h4><p>Finds the addresses, prices the job from your real rates and books it. The job lands on the dispatch board like any other.</p></div>
         </div>
-
-        <div class="am-feature">
-          <div class="am-icon">💬</div>
-          <div>
-            <h4>Smart Chat</h4>
-            <p>Handles customer queries — tracking, ETAs, pricing — with full context from the live operation. No canned responses.</p>
-          </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-map"/></svg></div>
+          <div><h4>Tracks, changes and cancels</h4><p>"Where's my delivery?" gets a real answer from the live job. Changes and cancellations follow the limits you set. Proof of delivery is sent on request.</p></div>
         </div>
-
-        <div class="am-feature">
-          <div class="am-icon">📄</div>
-          <div>
-            <h4>Scan-to-Fill</h4>
-            <p>Upload a document — license, insurance cert, invoice — and Auto-Mate extracts every field. AI fills the form. You verify.</p>
-          </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-truck"/></svg></div>
+          <div><h4>A line for drivers</h4><p>Drivers call the same agent to pick up available work or report a problem, without tying up a dispatcher.</p></div>
         </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-sliders"/></svg></div>
+          <div><h4>Your rules, in plain English</h4><p>House rules, customer-specific workflows, opening hours and when to transfer to a person. You switch each ability on when you are ready.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-list"/></svg></div>
+          <div><h4>Every call on the record</h4><p>A transcript, what the agent did and the minutes used, for every call. Test calls and practice runs before anything reaches a customer.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-moon"/></svg></div>
+          <div><h4>After-hours without a night shift <span class="next-pill">Next: calls out</span></h4><p>The same agent covers nights, weekends and overflow at peak. Next, it rings a driver when a job sits unaccepted.</p></div>
+        </div>
+      </div>
 
-        <div style="margin-top: 2rem;">
-          <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--grey-600); margin-bottom: 0.75rem;">Automation Levels</p>
-          <div class="am-levels">
-            <span class="am-level">👁 Shadow</span>
-            <span class="am-level">💡 Suggest</span>
-            <span class="am-level">🤝 Assist</span>
-            <span class="am-level">⚡ Auto</span>
-          </div>
-          <p style="font-size: 0.85rem; color: var(--grey-600); margin-top: 0.75rem; line-height: 1.5;">Start with Auto-Mate watching. Graduate to full autonomous operation — at your pace, with complete transparency at every level.</p>
+      <div class="phone-card" aria-label="Example call">
+        <div class="phone-head">
+          <div><strong>Incoming call</strong>Matched: Harbour Dental Lab</div>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="bubble us"><small>Voice agent</small>Hi Sam, it's Una. Are you booking a pickup from the lab today?</div>
+        <div class="bubble them"><small>Caller</small>Yes, two boxes to Northside Clinic. Needs to be there by three.</div>
+        <div class="tool-line"><b>find address</b> · <b>get quote</b></div>
+        <div class="bubble us"><small>Voice agent</small>A two-hour service gets it there by 2:40. That's $38.50 plus fuel. Shall I book it?</div>
+        <div class="bubble them"><small>Caller</small>Go ahead.</div>
+        <div class="tool-line"><b>book job</b> · on the board in 4 seconds</div>
+        <div class="bubble us"><small>Voice agent</small>Booked. A driver is on the way and you'll get the tracking link by text.</div>
+        <p class="sample-note">Illustrative call. Names and prices are examples.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CSP ═══════ -->
+<section class="soft" id="csp">
+  <div class="container">
+    <div class="product-grid flip">
+      <div class="inbox-card" aria-label="Example inbox">
+        <div class="mail">
+          <div class="mail-top"><span>orders@westfieldpharma.example</span><span class="tag book">Booking request</span></div>
+          <h5>Pickup tomorrow 9am, 3 cartons</h5>
+          <p>Hi team, please collect 3 cartons from our Mesa warehouse tomorrow at 9 for the usual clinic run. PO attached.</p>
+          <div class="result">Job created · reply sent · 0 people involved</div>
+        </div>
+        <div class="mail">
+          <div class="mail-top"><span>ap@buildright.example</span><span class="tag price">Pricing request</span></div>
+          <h5>Rate for a pallet to Tucson?</h5>
+          <p>Can you give us a price for one pallet, 600 lb, dock to dock, this Friday?</p>
+          <div class="result">Priced from your rate card · quote sent</div>
+        </div>
+        <div class="mail" style="margin-bottom:0">
+          <div class="mail-top"><span>jo@lakesidelegal.example</span><span class="tag hold">Held for a person</span></div>
+          <h5>Re: damaged envelope yesterday</h5>
+          <p>We need to talk about what happened with yesterday's court filing…</p>
+          <div class="result">Not one for the AI · routed to your team with a draft</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-label">CSP · the CRM inside DFRNT</span>
+        <h2 class="section-title">The Inbox That Books Its Own Jobs</h2>
+        <span class="live-pill">Live in production</span>
+        <p class="section-text" style="margin-bottom: 2rem;">CSP is the customer side of DFRNT: one shared inbox, live chat, a knowledge base and your sales pipeline, in the same system as your jobs and rates. Because it is the same system, the AI can act on what it reads.</p>
+
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-inbox"/></svg></div>
+          <div><h4>Email bookings, booked</h4><p>Reads each email, works out what the customer wants, pulls the pickup, delivery and package details, creates the job and writes the reply.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-dollar"/></svg></div>
+          <div><h4>Price requests answered from your rates</h4><p>A quote built from the customer's own rate card, not a guess, and not a two-hour wait for the one person who knows pricing.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-chat"/></svg></div>
+          <div><h4>Live chat that answers</h4><p>Customers get an answer straight away from your own knowledge base, and a hand-over to a person when it needs one.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-book"/></svg></div>
+          <div><h4>It follows your playbook</h4><p>You write how each kind of request should be handled, and which senders are never touched. The AI follows that, not a generic script.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-shield"/></svg></div>
+          <div><h4>You choose how much it does alone</h4><p>Start with it watching. Move to drafts your team approves. Let it send on its own only for the request types you trust it with.</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════ HEADCOUNT ═══════ -->
-<section id="headcount">
+<!-- ═══════ TRUST LADDER ═══════ -->
+<section class="dark" id="trust">
+  <div class="container">
+    <span class="section-label">The Trust Ladder</span>
+    <h2 class="section-title">You Don't Trust AI on Day One.<br>Neither Do We.</h2>
+    <p class="section-text">Every Auto-mate channel climbs the same ladder, one step at a time, and you decide when. You see what the AI <em>would</em> have done long before it touches a customer or a job.</p>
+
+    <div class="trust-ladder">
+      <div class="trust-step"><div class="trust-dot">1</div><h5>Off</h5><p>Your team works as they do today.</p></div>
+      <div class="trust-step"><div class="trust-dot">2</div><h5>Shadow</h5><p>AI watches and records what it would have done. Zero risk.</p></div>
+      <div class="trust-step"><div class="trust-dot">3</div><h5>Suggest</h5><p>AI prepares the booking, reply or pick. A person sends it.</p></div>
+      <div class="trust-step"><div class="trust-dot">4</div><h5>Assist</h5><p>AI acts on the routine. A person approves the rest.</p></div>
+      <div class="trust-step"><div class="trust-dot">5</div><h5>Auto</h5><p>AI does the work. Your team handles the exceptions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ AUTO-MATE DISPATCH ═══════ -->
+<section id="dispatch">
+  <div class="container">
+    <div class="product-grid">
+      <div>
+        <span class="section-label" style="color: var(--purple);">Auto-mate Dispatch</span>
+        <h2 class="section-title">Dispatch by Rules You Can Read.<br>Tested Before You Trust It.</h2>
+        <span class="live-pill">Scoring every job on a live metro fleet</span>
+        <p class="section-text" style="margin-bottom: 2rem;">Most "AI dispatch" is a black box that hands you a name. Auto-mate Dispatch works the way a good dispatcher thinks: a list of rules in priority order, real drive times, and a reason for every pick. We built it beside our own dispatchers, and it is measured against them every day.</p>
+
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-list"/></svg></div>
+          <div><h4>Your rule list, in your order</h4><p>"Who gets the job" is a list you can read and reorder: same pickup, same way, passing by, idle nearby, about to finish. No mystery weights.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-route"/></svg></div>
+          <div><h4>Drive time, not straight lines</h4><p>Works from the driver's live GPS, the stops already on board and real road minutes, so it knows who can actually get there on time.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-replay"/></svg></div>
+          <div><h4>Replay last week before you change anything</h4><p>Test a new rule list against last week's real jobs and see how the picks and late deliveries would have changed, before it goes live.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-chart"/></svg></div>
+          <div><h4>Scored against your dispatchers</h4><p>In Shadow it records its pick beside the dispatcher's on every job, with the outcome of each. You see the evidence before you hand over a single job.</p></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg class="ico"><use href="#i-sliders"/></svg></div>
+          <div><h4>Fleets, services and corridors under your control <span class="next-pill">Next: it learns</span></h4><p>Choose which fleets and service levels it handles and draw the corridors your runs follow. Next, it studies your dispatchers' choices and proposes better rule lists, tested by replay.</p></div>
+        </div>
+      </div>
+
+      <div class="rule-card" aria-label="Example rule list">
+        <h5>Who gets the job · rule list</h5>
+        <div class="rule"><b>1</b><div>Same pickup, same way<span>Already collecting there and heading that direction</span></div></div>
+        <div class="rule"><b>2</b><div>Same way<span>Near the pickup with a drop in the delivery area</span></div></div>
+        <div class="rule"><b>3</b><div>Passing by<span>Adds five minutes or less and nothing goes late</span></div></div>
+        <div class="rule"><b>4</b><div>Idle nearby<span>No work on, close to the pickup</span></div></div>
+        <div class="rule"><b>5</b><div>About to finish<span>Last drop is near the pickup</span></div></div>
+        <div class="rule"><b>6</b><div>Everyone else<span>Fewest added minutes wins</span></div></div>
+        <div class="replay"><strong>Test this list:</strong> replayed against last week's jobs before it goes live. Example rule list.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>We don't burn dispatchers.</strong> The good ones become Dispatch Curators: handling the tricky jobs the rules can't solve, tuning the rule list and looking after key accounts. That's a promotion, not a pink slip. Every pick is logged, explained and auditable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MCP CONNECT ═══════ -->
+<section class="dark" id="mcp">
+  <div class="container">
+    <div class="product-grid flip">
+      <div>
+        <span class="section-label">MCP Connect</span>
+        <h2 class="section-title">Bring Your Own AI.<br>It Plugs Straight In.</h2>
+        <span class="live-pill">Connected today</span>
+        <p class="section-text" style="margin-bottom: 1.5rem;">MCP is the open standard that lets AI assistants use business systems safely. DFRNT speaks it. Connect Claude, ChatGPT or an agent your own team has built, sign in as yourself, and your AI can read your live operation. No export files, no screen-scraping, no borrowed passwords.</p>
+        <p class="section-text">You are not locked into our AI. The owner who wants a Monday-morning briefing, the accountant checking rate changes and the ops manager chasing compliance each use the AI they already know.</p>
+      </div>
+      <div class="ask-list" aria-label="Example questions">
+        <div class="ask"><span>Ask about a job</span>"Tell me the full story of yesterday's late delivery to the hospital. Who had it, and when did each scan happen?"</div>
+        <div class="ask"><span>Ask about a customer</span>"Summarise last month for our biggest pharmacy account: volume, on-time rate and what they paid."</div>
+        <div class="ask"><span>Ask about a driver</span>"What did driver 214 do on Tuesday, stop by stop?"</div>
+        <div class="ask"><span>Ask about your fleet</span>"Which drivers have insurance or licences expiring in the next 30 days?"</div>
+        <div class="ask"><span>Ask about pricing</span>"What rate changes were made this quarter, and who made them?"</div>
+      </div>
+    </div>
+
+    <div class="guard-row">
+      <div class="guard"><h5>Signed in as a person</h5><p>Each connection belongs to a named staff member and sees only what that person is allowed to see. Turn it off in one click.</p></div>
+      <div class="guard"><h5>Read first, by design</h5><p>Outside AI reads your operation. Changes to jobs stay with DFRNT's own agents, behind the trust ladder, where every rule is tested first.</p></div>
+      <div class="guard"><h5>Your data stays yours</h5><p>Every tenant has its own database. Every question your AI asks is logged, so you always know what was read and by whom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ONE OPERATION ═══════ -->
+<section class="dark" style="padding-top: 0;">
+  <div class="container">
+    <span class="section-label">Why It Works</span>
+    <h2 class="section-title">One Platform Underneath.<br>That's What AI-Native Means.</h2>
+    <p class="section-text">An AI agent is only as good as what it can see and do. Bolt one onto five separate systems and it guesses. DFRNT is one platform, so every channel works from the same jobs, the same rates and the same rules.</p>
+
+    <div class="stack">
+      <div class="stack-row c5">
+        <div class="chip">Phone<small>DFRNT Voice</small></div>
+        <div class="chip">Email<small>CSP</small></div>
+        <div class="chip">Live chat<small>CSP</small></div>
+        <div class="chip">Dispatch<small>Auto-mate Dispatch</small></div>
+        <div class="chip">Your own AI<small>MCP Connect</small></div>
+      </div>
+      <div class="stack-arrow">all work from</div>
+      <div class="core">
+        <h4>One DFRNT operation</h4>
+        <p>Jobs · Rates · Customers · Drivers · Routes · Carrier network · Accounts</p>
+      </div>
+      <div class="stack-arrow">under</div>
+      <div class="stack-row c3">
+        <div class="chip plain">Your rules<small>House rules, playbooks, dispatch rule list</small></div>
+        <div class="chip plain">Your permissions<small>The same roles your staff have</small></div>
+        <div class="chip plain">One record<small>Every call, email and pick logged</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HEADCOUNT + CALCULATOR ═══════ -->
+<section id="savings">
   <div class="container">
     <span class="section-label">Headcount, Not Eyecandy</span>
-    <h2 class="section-title">AI That Hits Your P&L, Not Your Applause Meter</h2>
-    <p class="section-text">Everyone's slapping "AI-powered" on existing features. Chat widgets that answer FAQs. Dashboards with AI summaries. Copilots that <em>suggest</em> what a human still has to do. That's not the standard.</p>
+    <h2 class="section-title">AI That Hits Your P&amp;L, Not Your Applause Meter</h2>
+    <p class="section-text">Everyone's slapping "AI-powered" on existing features. Dashboards with AI summaries. Copilots that <em>suggest</em> what a human still has to do. Our test is simpler: which role does it take work off, and how much?</p>
 
     <div class="headcount-grid">
       <div class="hc-card">
-        <div class="hc-icon">🧠</div>
-        <h4>Auto-Dispatch</h4>
-        <p class="replaces">Replaces the dispatch decision-maker — the most expensive brain in the building. Five modes from Shadow to Full Auto.</p>
-        <div class="hc-savings">$60–80K <span>/ shift / year</span></div>
+        <div class="hc-icon"><svg class="ico"><use href="#i-phone"/></svg></div>
+        <h4>DFRNT Voice</h4>
+        <p class="replaces">Takes phone bookings, tracking calls and driver calls. Covers nights and weekends without an answering service or a night shift.</p>
+        <div class="hc-savings">24/7 <span>phone cover</span></div>
       </div>
       <div class="hc-card">
-        <div class="hc-icon">📧</div>
-        <h4>Email Parser + AI Triage</h4>
-        <p class="replaces">Reads, classifies, and routes inbound email. Creates bookings from PDFs. Eliminates the inbox triage role entirely.</p>
+        <div class="hc-icon"><svg class="ico"><use href="#i-mail"/></svg></div>
+        <h4>CSP Email Bookings</h4>
+        <p class="replaces">Reads, classifies and books inbound email. Takes the inbox triage role off your customer service team.</p>
         <div class="hc-savings">$40–55K <span>/ agent / year</span></div>
       </div>
       <div class="hc-card">
-        <div class="hc-icon">💰</div>
-        <h4>Smart Rate Quoting</h4>
-        <p class="replaces">Replaces the person who "just knows" pricing — tribal knowledge bottleneck and single point of failure.</p>
-        <div class="hc-savings">$45–60K <span>+ risk reduction</span></div>
-      </div>
-      <div class="hc-card">
-        <div class="hc-icon">💬</div>
-        <h4>Chat / AI Assistant</h4>
-        <p class="replaces">First-response customer service. Handles tracking queries, ETAs, and standard requests without human intervention.</p>
+        <div class="hc-icon"><svg class="ico"><use href="#i-chat"/></svg></div>
+        <h4>CSP Live Chat</h4>
+        <p class="replaces">First-response customer service. Answers standard questions from your knowledge base without a person.</p>
         <div class="hc-savings">$35–50K <span>/ agent / year</span></div>
       </div>
       <div class="hc-card">
-        <div class="hc-icon">⚡</div>
+        <div class="hc-icon"><svg class="ico"><use href="#i-route"/></svg></div>
+        <h4>Auto-mate Dispatch</h4>
+        <p class="replaces">Takes over the dispatch decision, the most expensive brain in the building, one rung of the ladder at a time.</p>
+        <div class="hc-savings">$60–80K <span>/ shift / year</span></div>
+      </div>
+      <div class="hc-card">
+        <div class="hc-icon"><svg class="ico"><use href="#i-dollar"/></svg></div>
+        <h4>Rate Quoting</h4>
+        <p class="replaces">Replaces the person who "just knows" pricing. Phone, email and online all quote from the same rate cards.</p>
+        <div class="hc-savings">$45–60K <span>+ risk reduction</span></div>
+      </div>
+      <div class="hc-card">
+        <div class="hc-icon"><svg class="ico"><use href="#i-zap"/></svg></div>
         <h4>Automation Engine</h4>
-        <p class="replaces">Rules, triggers, workflows. Status updates, notifications, escalations — all the manual steps nobody should be doing.</p>
+        <p class="replaces">Rules, triggers and workflows. Status updates, notifications and escalations: the manual steps nobody should be doing.</p>
         <div class="hc-savings">10–20 hrs <span>/ week recovered</span></div>
       </div>
-      <div class="hc-card" style="background: rgba(59,199,244,0.04); border-color: var(--cyan);">
-        <div class="hc-icon">📊</div>
-        <h4>Total Impact</h4>
-        <p class="replaces">Combined annual headcount savings per customer. Real dollars. Real roles. Not "efficiency gains" or "time saved."</p>
-        <div class="hc-savings">$180–245K+ <span>/ customer / year</span></div>
+    </div>
+
+    <div class="calc-band">
+      <div>
+        <h3>Don't take our number. Work out yours.</h3>
+        <p>The savings calculator takes your job volume, your team and what each role costs, and shows how much customer service, dispatch, accounts and driver compliance work DFRNT takes off them. Two minutes, no sign-up.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ AUTO-DISPATCH ═══════ -->
-<section class="dispatch-section" id="dispatch">
-  <div class="container">
-    <span class="section-label">The Crown Jewel</span>
-    <h2 class="section-title" style="color: var(--white);">Auto-Dispatch Isn't a Copilot.<br>It <em>Is</em> the Dispatcher.</h2>
-    <p class="section-text">You don't trust AI on day one. Neither do we. That's why we built the trust ladder — see every decision the AI <em>would</em> have made before it touches a single job.</p>
-
-    <div class="trust-ladder">
-      <div class="trust-step"><div class="trust-dot">1</div><h5>Shadow</h5><p>AI watches. You see what it would do. Zero risk.</p></div>
-      <div class="trust-step"><div class="trust-dot">2</div><h5>Suggest</h5><p>AI recommends. You pick from ranked options.</p></div>
-      <div class="trust-step"><div class="trust-dot">3</div><h5>Confirm</h5><p>AI decides. You approve with one click.</p></div>
-      <div class="trust-step"><div class="trust-dot">4</div><h5>Auto</h5><p>AI dispatches. You review exceptions only.</p></div>
-      <div class="trust-step"><div class="trust-dot">5</div><h5>Full Auto</h5><p>AI runs dispatch. Complete decision audit trail.</p></div>
-    </div>
-
-    <div class="dispatch-callout">
-      <p><strong>We don't burn dispatchers.</strong> The good ones become Dispatch Curators — handling the tricky 10% that AI can't solve, teaching the system, managing VIP accounts. That's a promotion, not a pink slip. Every decision is logged, explained, and auditable.</p>
+      <a href="savings/" class="hero-cta">Open the Savings Calculator →</a>
     </div>
   </div>
 </section>
 
 <!-- ═══════ ORIGIN STORY ═══════ -->
-<section class="origin">
+<section class="soft">
   <div class="container">
     <span class="section-label">The Origin</span>
     <h2 class="section-title">Built From Inside the Operation</h2>
-    <p class="section-text">We're the courier company that built software, not the software company that studied couriers. That distinction matters more than any feature comparison.</p>
+    <p class="section-text">We're the courier company that built software, not the software company that studied couriers. That matters more with AI than it ever did with screens: an agent needs decades of real dispatch rules behind it, not a product manager's guess.</p>
     <div class="timeline">
       <div class="timeline-item"><span class="year">1991</span><h4>Urgent Couriers Founded</h4><p>Started with real trucks, real drivers, real problems. Every feature that exists today was born from operational necessity.</p></div>
-      <div class="timeline-item"><span class="year">1998</span><h4>First US Industry Events</h4><p>28 years and counting in the ECA/CLDA world. Not a newcomer. Not a tourist. Not a pitch deck.</p></div>
+      <div class="timeline-item"><span class="year">1998</span><h4>First US Industry Events</h4><p>Decades in the US courier and final-mile community. Not a newcomer. Not a tourist. Not a pitch deck.</p></div>
       <div class="timeline-item"><span class="year">2010s</span><h4>Software Takes Shape</h4><p>Dispatch, CRM, invoicing, driver apps — all built because we needed them. Our devs sit next to dispatchers. Our bugs get found by drivers.</p></div>
-      <div class="timeline-item"><span class="year">2024</span><h4>DFRNT — Deliver Different</h4><p>35 years of operational intelligence packaged as a multi-tenant platform. Per-tenant DB isolation. Transaction-based pricing. Built for the AI era.</p></div>
-      <div class="timeline-item"><span class="year">2026</span><h4>Auto-Mate Goes Live</h4><p>AI that replaces, not assists. Auto-Dispatch. Email Parser. Smart Quoting. Scan-to-Fill. Every feature has a headcount number. $180–245K+ in annual savings per customer.</p></div>
+      <div class="timeline-item"><span class="year">2024</span><h4>DFRNT — Deliver Different</h4><p>35 years of operational intelligence packaged as a multi-tenant platform. Per-tenant database isolation. Transaction-based pricing. Built for the AI era.</p></div>
+      <div class="timeline-item"><span class="year">2026</span><h4>Auto-mate Goes to Work</h4><p>The inbox starts booking its own jobs. An AI agent starts answering our phones. Auto-mate Dispatch starts scoring every job beside our dispatchers. Customers start connecting their own AI through MCP.</p></div>
+      <div class="timeline-item"><span class="year">Next</span><h4>One Agent, Every Channel</h4><p>Phone, email, chat and dispatch sharing one rulebook and one record, with the agent making the calls out as well as taking them.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════ NETWORK ═══════ -->
-<section>
+<!-- ═══════ PLATFORM + NETWORK ═══════ -->
+<section id="platform">
   <div class="container">
-    <span class="section-label">The Network Advantage</span>
-    <h2 class="section-title">Try Covering a Job Outside Your Zone at 4pm Friday</h2>
-    <p class="section-text">We've done it thousands of times. That's why Agents & Partners exists — and why nobody else has it.</p>
+    <span class="section-label">The Platform</span>
+    <h2 class="section-title">One Ecosystem. Every Angle Covered.</h2>
+    <p class="section-text">Not a collection of bolt-ons. Dispatch, routed operations, booking, driver app, customer portal, CSP, accounts with QuickBooks and Xero built in, integrations and reporting, all on one platform. That is what the AI stands on.</p>
     <div class="network-highlight">
       <div class="network-number">821+</div>
       <div class="network-text">
-        <h4>Carriers in Agents & Partners</h4>
-        <p>Integrated. Searchable. Rated. Overflow routing, multi-market coverage, and partnership tiers. Ask any competitor to show you their carrier network. The silence tells you everything.</p>
+        <h4>Carriers in Agents &amp; Partners</h4>
+        <p>Try covering a job outside your zone at 4pm Friday. We've done it thousands of times. Integrated, searchable and rated, with overflow routing and multi-market coverage. Ask any competitor to show you their carrier network.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══════ COMPARISON ═══════ -->
-<section style="background: var(--light);">
+<section class="soft">
   <div class="container">
     <span class="section-label">Head to Head</span>
     <h2 class="section-title">The Reality Check</h2>
@@ -945,20 +863,22 @@ footer {
     <table class="comparison-table">
       <thead><tr><th>Capability</th><th>DFRNT</th><th>Others</th><th>What It Means</th></tr></thead>
       <tbody>
-        <tr><td>AI Dispatch</td><td><span class="check">Autonomous</span> — 5 modes, decision audit</td><td><span class="partial">Copilot</span> — suggestions only</td><td>A copilot still needs a pilot</td></tr>
-        <tr><td>Email / AI Triage</td><td><span class="check">Full pipeline</span> — parse, classify, route, respond</td><td><span class="cross">None</span></td><td>We eliminate the inbox role</td></tr>
-        <tr><td>AI Assistant</td><td><span class="check">Auto-Mate</span> — across every module</td><td><span class="partial">Chat widget</span></td><td>Ours learns the operation. Theirs reads FAQs.</td></tr>
+        <tr><td>AI Phone Agent</td><td><span class="check">Built in</span> — quotes, books, tracks, takes driver calls</td><td><span class="cross">None</span>, or a third-party bolt-on</td><td>Ours works from your live jobs and rates</td></tr>
+        <tr><td>Email Bookings</td><td><span class="check">Full pipeline</span> — read, classify, book, reply</td><td><span class="cross">None</span></td><td>We take the inbox role off your team</td></tr>
+        <tr><td>Live Chat</td><td><span class="check">CSP</span> — answers from your knowledge base</td><td><span class="partial">Chat widget</span></td><td>Same system as the job, not a separate tool</td></tr>
+        <tr><td>AI Dispatch</td><td><span class="check">Rules you can read</span> — replay-tested, every pick explained</td><td><span class="partial">Copilot</span> — suggestions only</td><td>A copilot still needs a pilot</td></tr>
+        <tr><td>Your Own AI</td><td><span class="check">MCP Connect</span> — Claude, ChatGPT, your agents</td><td><span class="cross">None</span></td><td>You are not locked into the vendor's AI</td></tr>
         <tr><td>Carrier Network</td><td><span class="check">821+ carriers</span></td><td><span class="cross">None</span></td><td>Dealbreaker for multi-market</td></tr>
         <tr><td>Automation Engine</td><td><span class="check">Dedicated</span> — rules, triggers, workflows</td><td><span class="cross">None</span></td><td>AI for judgment. Rules for process.</td></tr>
-        <tr><td>Multi-Tenant</td><td><span class="check">Per-tenant DB isolation</span></td><td><span class="partial">Unknown architecture</span></td><td>Your data. Your database. Period.</td></tr>
+        <tr><td>Multi-Tenant</td><td><span class="check">Per-tenant database isolation</span></td><td><span class="partial">Unknown architecture</span></td><td>Your data. Your database. Period.</td></tr>
         <tr><td>Pricing Model</td><td><span class="check">Per delivery</span></td><td><span class="partial">Likely per-seat</span></td><td>Per-seat is what AI disrupts</td></tr>
         <tr><td>Funding</td><td><span class="check">Revenue-funded</span></td><td><span class="partial">VC seed round</span></td><td>No runway. No board. No flame-out risk.</td></tr>
       </tbody>
     </table>
     </div>
     <div class="disruption">
-      <h4>⚠️ CXT / e-Courier Customers: Your Platform Is in Maintenance Mode</h4>
-      <p>Same parent company. Ground-up rebuild announced. Estimated 2 years — which means 3+. No new AI features, no innovation, just bug fixes. Your competitors will have Auto-Dispatch saving them $60K/shift while you're waiting for a login screen.</p>
+      <h4>CXT / e-Courier Customers: Your Platform Is in Maintenance Mode</h4>
+      <p>Same parent company. Ground-up rebuild announced. Estimated 2 years — which means 3+. No new AI features, no innovation, just bug fixes. Your competitors will have an AI agent answering their phones and booking their email while you're waiting for a login screen.</p>
     </div>
   </div>
 </section>
@@ -977,7 +897,7 @@ footer {
       </div>
       <div class="pricing-card new">
         <h4>The DFRNT Model</h4>
-        <p>Transaction-based pricing. Per delivery. Your AI savings stay in your pocket. As Auto-Mate eliminates roles, your cost stays flat — or drops.</p>
+        <p>Transaction-based pricing. Per delivery. Your AI savings stay in your pocket. As Auto-mate takes on the work, your software cost doesn't climb with your team.</p>
         <div class="big">Your AI savings are yours.</div>
       </div>
     </div>
@@ -985,19 +905,19 @@ footer {
 </section>
 
 <!-- ═══════ ONE-LINERS ═══════ -->
-<section style="background: var(--light);">
+<section class="soft">
   <div class="container">
     <span class="section-label">The Sound Bites</span>
     <h2 class="section-title">For Hallway Conversations</h2>
     <div class="oneliners">
-      <div class="oneliner">"AI will get you in. Our AI will make you WIN."</div>
-      <div class="oneliner">"A copilot still needs a pilot. Auto-Dispatch doesn't."</div>
+      <div class="oneliner">"AI-native, not AI-added."</div>
+      <div class="oneliner">"Our phone agent books the job. Theirs takes a message."</div>
+      <div class="oneliner">"The inbox books its own jobs now."</div>
+      <div class="oneliner">"Bring your own AI. Ours plugs into it."</div>
+      <div class="oneliner">"A copilot still needs a pilot."</div>
       <div class="oneliner">"35 years of dispatching taught us what to automate. An advisory board can't do that."</div>
-      <div class="oneliner">"We don't demo AI. We deploy it."</div>
-      <div class="oneliner">"Our dispatcher is software. How much does yours cost?"</div>
+      <div class="oneliner">"We don't demo AI. We deploy it — in our own courier company first."</div>
       <div class="oneliner">"821 carriers in the network. Show me anyone else with that."</div>
-      <div class="oneliner">"Meet Auto-Mate — the only AI that runs on 35 years of real dispatch data."</div>
-      <div class="oneliner">"Everyone's showing you AI that answers questions. We built AI that eliminates the question."</div>
     </div>
   </div>
 </section>
@@ -1006,40 +926,55 @@ footer {
 <section>
   <div class="container">
     <span class="section-label">Getting Started</span>
-    <h2 class="section-title">AI Will Get You In</h2>
-    <p class="section-text">12-month commitment. Zero onboarding fee. Auto-Mate powered setup does 80% automatically. Import your data from any competitor TMS. New customers live in days, not weeks.</p>
+    <h2 class="section-title">Start in Shadow. Climb When You're Ready.</h2>
+    <p class="section-text">12-month commitment. Zero onboarding fee. Import your data from your current TMS. Switch each Auto-mate channel on in Shadow, watch what it would have done on your own calls, emails and jobs, and move it up the ladder when the evidence says so.</p>
   </div>
 </section>
 
 <!-- ═══════ CLOSING ═══════ -->
 <section class="closing" id="closing">
   <div class="container">
-    <img src="img/logo-white.png" alt="DFRNT" style="height: 48px; margin-bottom: 2rem; opacity: 0.8;">
+    <img src="img/logo-white.png" alt="DFRNT" style="height: 48px; margin-bottom: 2rem;">
     <p class="closing-quote">"I'm not asking you to believe a pitch deck. I'm asking you to look at a platform that runs a real courier company, every day, and decide if that's what your operation deserves."</p>
-    <p class="closing-sub">The AI isn't coming. The AI is here. The only question is whether your AI will be a feature on someone's demo — or a line item off your P&L.</p>
-    <a href="https://deliverdifferent.com" class="hero-cta">Talk to Us at ECA Dallas →</a>
+    <p class="closing-sub" id="closingSub">The AI isn't coming. The AI is here. The only question is whether your AI will be a feature on someone's demo — or a line item off your P&amp;L.</p>
+    <div class="hero-actions">
+      <a href="https://deliverdifferent.com" class="hero-cta" id="closingCta">Talk to Us →</a>
+      <a href="savings/" class="hero-cta ghost">Work Out Your Savings</a>
+    </div>
   </div>
 </section>
 
 <!-- ═══════ VC BANNER ═══════ -->
 <div class="vc-banner">
-  <span>📖 Read our analysis: </span>
+  <span>Read our analysis: </span>
   <a href="vc-trap.html">The VC Trap — Why Your Next TMS Vendor Might Not Survive →</a>
 </div>
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer>
   <p class="footer-brand">
-    <a href="https://deliverdifferent.com">DFRNT</a> — Deliver Different &nbsp;|&nbsp; 35 Years of Intelligence &nbsp;|&nbsp; ECA Dallas 2026
+    <a href="https://deliverdifferent.com">DFRNT</a> — Deliver Different &nbsp;|&nbsp; 35 Years of Intelligence &nbsp;|&nbsp; AI-native delivery software
   </p>
 </footer>
 
 <script>
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Optional event badge: add ?event=eca or ?event=clda to the link you share at a show.
+// Anything not in this list is ignored and the page stays generic.
+const EVENTS = {
+  eca:  'ECA MarketPlace',
+  clda: 'CLDA Final Mile Forum'
+};
+const ev = EVENTS[(new URLSearchParams(location.search).get('event') || '').toLowerCase()];
+if (ev) {
+  document.getElementById('heroBadge').textContent = 'Meet us at ' + ev;
+  document.getElementById('closingCta').textContent = 'Talk to Us at ' + ev + ' →';
+}
 </script>
 
 </body>

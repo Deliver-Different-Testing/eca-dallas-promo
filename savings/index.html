@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFRNT Savings Calculator</title>
+  <meta name="description" content="Estimate the back-office headcount and wage savings from moving your courier operation to DFRNT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <img src="assets/logo-rev.png" alt="DFRNT" class="logo">
+      <a class="bar-tag" href="../" style="text-decoration:none">← Back to DFRNT</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>How much admin could DFRNT take off your team?</h1>
+      <p class="lede">Enter your monthly job volume, your team and what each role costs. We work out how much of your customer service, despatch, accounts and courier compliance workload DFRNT automates, and what that is worth in headcount and wages.</p>
+    </div>
+  </section>
+
+  <main class="wrap grid">
+    <!-- INPUTS -->
+    <section class="panel inputs" aria-label="Your business">
+      <div class="panel-sec">
+        <h2>Your operation</h2>
+        <div class="fields two">
+          <label class="field">
+            <span>Jobs per month</span>
+            <input type="number" min="0" step="100" data-key="jobs">
+          </label>
+          <label class="field">
+            <span>Couriers / drivers</span>
+            <input type="number" min="0" step="1" data-key="couriers">
+          </label>
+          <label class="field">
+            <span>Jobs booked online today <em>%</em></span>
+            <input type="number" min="0" max="100" step="5" data-key="onlinePct">
+          </label>
+          <label class="field">
+            <span>Jobs booked by phone <em>%</em></span>
+            <input type="number" min="0" max="100" step="5" data-key="phonePct">
+          </label>
+          <label class="field">
+            <span>Jobs booked by email <em>% (the rest)</em></span>
+            <input type="number" id="emailPct" readonly tabindex="-1" class="calc">
+          </label>
+          <label class="field">
+            <span>Annual courier turnover <em>%</em></span>
+            <input type="number" min="0" max="300" step="5" data-key="turnoverPct">
+          </label>
+        </div>
+        <p class="hint">Phone orders are taken by Una, DFRNT's AI voice agent. Email orders are read and booked by CSP.</p>
+        <p class="hint">Couriers aren't counted as a saving. They drive the work behind them: recruitment, onboarding, compliance, pay and despatch.</p>
+      </div>
+
+      <div class="panel-sec">
+        <div class="sec-head">
+          <h2>Your team</h2>
+          <label class="currency">
+            <span class="sr">Currency</span>
+            <select data-key="currency">
+              <option value="NZD">NZD</option>
+              <option value="AUD">AUD</option>
+              <option value="USD">USD</option>
+            </select>
+          </label>
+        </div>
+        <div class="team">
+          <div class="team-head"><span>Role</span><span>Headcount (FTE)</span><span>Average annual wage</span></div>
+          <div class="team-row">
+            <span class="role">Customer service</span>
+            <input type="number" min="0" step="0.5" data-key="cs.hc" aria-label="Customer service headcount">
+            <input type="number" min="0" step="1000" data-key="cs.wage" aria-label="Customer service wage">
+          </div>
+          <div class="team-row">
+            <span class="role">Despatch</span>
+            <input type="number" min="0" step="0.5" data-key="despatch.hc" aria-label="Despatch headcount">
+            <input type="number" min="0" step="1000" data-key="despatch.wage" aria-label="Despatch wage">
+          </div>
+          <div class="team-row">
+            <span class="role">Accounts</span>
+            <input type="number" min="0" step="0.5" data-key="accounts.hc" aria-label="Accounts headcount">
+            <input type="number" min="0" step="1000" data-key="accounts.wage" aria-label="Accounts wage">
+          </div>
+          <div class="team-row">
+            <span class="role">Recruitment &amp; compliance</span>
+            <input type="number" min="0" step="0.5" data-key="recruit.hc" aria-label="Recruitment and compliance headcount">
+            <input type="number" min="0" step="1000" data-key="recruit.wage" aria-label="Recruitment and compliance wage">
+          </div>
+        </div>
+        <p class="hint">No dedicated recruitment or compliance person? Leave it at 0. That work is then counted in despatch, where it usually sits.</p>
+      </div>
+
+      <details class="panel-sec assumptions">
+        <summary>
+          <span><h2>Assumptions</h2><span class="sub">Minutes per task today vs on DFRNT, all editable</span></span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div id="taskTables"></div>
+        <div class="fields three">
+          <label class="field">
+            <span>Productive hours / FTE / month</span>
+            <input type="number" min="1" step="5" data-key="hoursPerFte">
+          </label>
+          <label class="field">
+            <span>On-costs (leave, super/KiwiSaver, ACC) <em>%</em></span>
+            <input type="number" min="0" step="1" data-key="onCostPct">
+          </label>
+          <label class="field">
+            <span>Share of each role's time DFRNT doesn't touch <em>%</em></span>
+            <input type="number" min="0" max="100" step="5" data-key="untouchedPct">
+          </label>
+        </div>
+        <button type="button" class="btn ghost" id="resetBtn">Reset to defaults</button>
+      </details>
+    </section>
+
+    <!-- RESULTS -->
+    <aside class="results" aria-live="polite">
+      <div class="panel result-card">
+        <div class="headline">
+          <span class="kicker">Estimated annual saving</span>
+          <span class="big" id="rSaving">–</span>
+          <span class="sub" id="rSavingSub">–</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-v" id="rFte">–</span><span class="stat-l">people freed up</span></div>
+          <div class="stat"><span class="stat-v" id="rPct">–</span><span class="stat-l">of back-office team</span></div>
+          <div class="stat"><span class="stat-v" id="rPer1k">–</span><span class="stat-l">admin FTE per 1,000 jobs/mo</span></div>
+        </div>
+      </div>
+
+      <div class="panel result-card">
+        <h3>By role</h3>
+        <div id="roleBars"></div>
+        <p class="combine" id="combine"></p>
+        <div class="legend"><span><i class="sw today"></i>Today</span><span><i class="sw dfrnt"></i>On DFRNT</span></div>
+      </div>
+
+      <div class="panel result-card">
+        <h3>Where the time comes from</h3>
+        <ul class="drivers" id="drivers"></ul>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="shareBtn">Copy link to these numbers</button>
+        <button type="button" class="btn ghost" onclick="window.print()">Print / save PDF</button>
+      </div>
+      <p class="toast" id="toast" role="status"></p>
+    </aside>
+  </main>
+
+  <section class="wrap">
+    <div class="panel notes">
+      <div class="note">
+        <h3>The only TMS fully integrated with accounts</h3>
+        <p>Jobs, rating, invoicing, courier pay and buyer-created tax invoices run on one ledger, so there's no double entry, no month-end reconciliation between systems and much less GST and contractor-tax compliance work. That's why accounts shows the largest reduction.</p>
+      </div>
+      <div class="note">
+        <h3>Not counted here</h3>
+        <p>Revenue leakage from jobs that never get invoiced, external accounting and audit fees, software you can retire, and extra jobs per courier from auto-dispatch and routing. For most operators these add more on top of the headcount savings.</p>
+      </div>
+      <div class="note">
+        <h3>How it's calculated</h3>
+        <p>For each role we compare the modelled task time today with the same tasks on DFRNT, using your volumes. That reduction applies to the part of each role DFRNT touches. The people you'd still need are rounded up to the nearest half person, since half roles can be combined, and the saving is priced at your wages plus on-costs. It's an estimate. Open <em>Assumptions</em> to change any figure.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">© Deliver Different · Estimates only, not a quote.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
