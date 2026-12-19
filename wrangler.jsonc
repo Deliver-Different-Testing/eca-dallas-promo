@@ -1,0 +1,11 @@
+{
+  // AI-native DFRNT promo page at ai.golive-dfrnt.com. Open, no sign-in. Static files only.
+  // Deploy: `npx wrangler deploy` from this folder. Do NOT switch on Cloudflare Access here.
+  // savings/ is a COPY of repos/dfrnt-savings-calculator (currency default USD, back link added).
+  "name": "dfrnt-ai-promo",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ai.golive-dfrnt.com", "custom_domain": true }],
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}
